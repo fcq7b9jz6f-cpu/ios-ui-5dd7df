@@ -1,0 +1,86 @@
+/* iOS UI Style with Deep Gold & Royal Blue */
+@import "tailwindcss/base";
+@import "tailwindcss/components";
+@import "tailwindcss/utilities";
+
+@layer base {
+  :root {
+    --background: oklch(98.36% 0.005 277.88); /* Lighter almost white */
+    --foreground: oklch(18.91% 0.023 277.29); /* Dark blue-ish black */
+
+    --card: oklch(96.39% 0.009 277.62);
+    --card-foreground: oklch(18.91% 0.023 277.29);
+
+    --popover: oklch(96.39% 0.009 277.62);
+    --popover-foreground: oklch(18.91% 0.023 277.29);
+
+    --primary: oklch(66.59% 0.141 60.13); /* Deep Gold */
+    --primary-foreground: oklch(18.91% 0.023 277.29);
+
+    --secondary: oklch(35.29% 0.113 277.44); /* Royal Blue */
+    --secondary-foreground: oklch(98.36% 0.005 277.88);
+
+    --muted: oklch(94.38% 0.011 277.72);
+    --muted-foreground: oklch(42.35% 0.016 277.52);
+
+    --accent: oklch(89.8% 0.034 277.79);
+    --accent-foreground: oklch(18.91% 0.023 277.29);
+
+    --destructive: oklch(59.54% 0.231 19.98);
+    --destructive-foreground: oklch(98.36% 0.005 277.88);
+
+    --border: oklch(91.87% 0.016 277.77);
+    --input: oklch(91.87% 0.016 277.77);
+    --ring: oklch(66.59% 0.141 60.13);
+
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    --background: oklch(13.62% 0.021 277.19);
+    --foreground: oklch(98.36% 0.005 277.88);
+
+    --card: oklch(17.38% 0.026 277.34);
+    --card-foreground: oklch(98.36% 0.005 277.88);
+
+    --popover: oklch(17.38% 0.026 277.34);
+    --popover-foreground: oklch(98.36% 0.005 277.88);
+
+    --primary: oklch(71.43% 0.15 60.03); /* Brighter Gold for dark mode */
+    --primary-foreground: oklch(13.62% 0.021 277.19);
+
+    --secondary: oklch(47.22% 0.125 277.6);
+    --secondary-foreground: oklch(98.36% 0.005 277.88);
+
+    --muted: oklch(21.49% 0.028 277.4);
+    --muted-foreground: oklch(81.24% 0.011 277.78);
+
+    --accent: oklch(27.45% 0.054 277.56);
+    --accent-foreground: oklch(98.36% 0.005 277.88);
+
+    --destructive: oklch(59.54% 0.231 19.98);
+    --destructive-foreground: oklch(98.36% 0.005 277.88);
+
+    --border: oklch(21.49% 0.028 277.4);
+    --input: oklch(21.49% 0.028 277.4);
+    --ring: oklch(71.43% 0.15 60.03);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    font-family: 'Inter', 'Tajawal', sans-serif; /* Added Tajawal for Arabic */
+  }
+}
+
+/* Add Google Font for Tajawal */
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap');
+
+.glassmorphic {
+    @apply bg-card/60 backdrop-blur-xl border border-white/10 shadow-lg;
+}
