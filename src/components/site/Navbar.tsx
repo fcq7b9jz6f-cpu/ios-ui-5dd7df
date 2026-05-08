@@ -1,73 +1,77 @@
-import { createFileRoute } from '@tanstack/react-router'
-import { Link } from '@tanstack/react-router'
-import { Button } from '@/components/ui/button'
-import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet'
-import { Menu, Music, Mic, Home, Star, Clapperboard, Library, GalleryVertical, Museum } from 'lucide-react'
+import * as React from 'react';
+import { Link, useLocation } from '@tanstack/react-router';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Menu, X, Music, Disc, History, Phone } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 
-const navLinks = [
-  { href: '/', label: 'الرئيسية', icon: Home },
-  { href: '/biography', label: 'السيرة الذاتية', icon: Star },
-  { href: '/concerts', label: 'الحفلات', icon: Mic },
-  { href: '/discography', label: 'الأغاني', icon: Library },
-  { href: '/gallery', label: 'المعرض', icon: GalleryVertical },
-  { href: '/museum', label: 'المتحف', icon: Museum },
-];
+export const Navbar = () => {
+  const [isOpen, setIsOpen] = React.useState(false);
+  const location = useLocation();
 
-export function Navbar() {
+  const navLinks = [
+    { name: 'الرئيسية', path: '/', icon: <Music className="w-4 h-4" /> },
+    { name: 'السيرة الذاتية', path: '/biography', icon: <History className="w-4 h-4" /> },
+    { name: 'المكتبة الموسيقية', path: '/discography', icon: <Disc className="w-4 h-4" /> },
+    { name: 'تواصل معنا', path: '/contact', icon: <Phone className="w-4 h-4" /> },
+  ];
+
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="container flex h-14 max-w-screen-2xl items-center">
-        <div className="mr-4 hidden md:flex">
-          <Link to="/" className="mr-6 flex items-center space-x-2">
-            <Music className="h-6 w-6 text-primary" />
-            <span className="hidden font-bold sm:inline-block">كوكب الشرق</span>
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border/40">
+      <div className="container mx-auto px-4">
+        <div className="flex items-center justify-between h-16">
+          <Link to="/" className="flex items-center gap-2 font-serif text-xl font-bold tracking-tighter">
+            <span className="text-primary italic">كوكب الشرق</span>
           </Link>
-          <nav className="flex items-center gap-6 text-sm">
-            {navLinks.map(link => (
+
+          {/* Desktop Nav */}
+          <div className="hidden md:flex items-center gap-8">
+            {navLinks.map((link) => (
               <Link
-                key={link.href}
-                to={link.href}
-                className="transition-colors hover:text-foreground/80 text-foreground/60"
-                activeProps={{ className: 'text-primary font-semibold' }}
+                key={link.path}
+                to={link.path}
+                className={`text-sm font-medium transition-colors hover:text-primary ${
+                  location.pathname === link.path ? 'text-primary' : 'text-muted-foreground'
+                }`}
               >
-                {link.label}
+                {link.name}
               </Link>
             ))}
-            <Link to="/biography" className="text-sm font-medium hover:text-primary transition-colors">السيرة الذاتية</Link>
-    </nav>
-        </div>
-
-        <div className="flex flex-1 items-center justify-between space-x-2 md:justify-end">
-          <div className="md:hidden">
-            <Sheet>
-              <SheetTrigger asChild>
-                <Button variant="ghost" size="icon">
-                  <Menu className="h-5 w-5" />
-                  <span className="sr-only">Open Menu</span>
-                </Button>
-              </SheetTrigger>
-              <SheetContent side="left" className="pr-0">
-                <Link to="/" className="mr-6 flex items-center space-x-2">
-                  <Music className="h-6 w-6 text-primary" />
-                  <span className="font-bold">كوكب الشرق</span>
-                </Link>
-                <div className="my-4 h-[calc(100vh-8rem)] pb-10 pl-6">
-                  <div className="flex flex-col space-y-3">
-                    {navLinks.map(link => (
-                      <Link key={link.href} to={link.href} className="text-lg">
-                        {link.label}
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              </SheetContent>
-            </Sheet>
           </div>
-          <nav className="flex items-center">
-            <Button>إكتشف المعرض</Button>
-          </nav>
+
+          <div className="md:hidden">
+            <Button variant="ghost" size="icon" onClick={() => setIsOpen(!isOpen)}>
+              {isOpen ? <X /> : <Menu />}
+            </Button>
+          </div>
         </div>
       </div>
-    </header>
-  )
-}
+
+      {/* Mobile Nav */}
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
+            className="md:hidden bg-background border-b border-border p-4 space-y-4"
+          >
+            {navLinks.map((link) => (
+              <Link
+                key={link.path}
+                to={link.path}
+                onClick={() => setIsOpen(false)}
+                className="flex items-center gap-3 p-2 rounded-lg hover:bg-muted font-medium"
+              >
+                {link.icon}
+                {link.name}
+              </Link>
+            ))}
+          </motion.div>
+        )}
+      </AnimatePresence>
+      <Link to="/biography" className="text-sm font-medium hover:text-primary transition-colors">السيرة الذاتية</Link>
+      <Link to="/discography" className="text-sm font-medium hover:text-primary transition-colors">المكتبة الموسيقية</Link>
+      <Link to="/contact" className="text-sm font-medium hover:text-primary transition-colors">تواصل معنا</Link>
+    </nav>
+  );
+};

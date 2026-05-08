@@ -65,7 +65,6 @@
 - `src/components/ui/tooltip.tsx`
 - `src/routeTree.gen.ts`
 - `src/router.tsx`
-- `src/routes/__root.tsx`
 - `src/routes/index.tsx`
 - `src/server.ts`
 - `src/start.ts`
@@ -76,8 +75,12 @@
 - `package.json`
 - `src/components/site/Footer.tsx`
 - `src/routes/biography.tsx`
-- `src/components/site/Navbar.tsx`
 - `src/main.tsx`
+- `src/routes/discography.tsx`
+- `src/routes/contact.tsx`
+- `src/components/site/Navbar.tsx`
+- `src/routes/__root.tsx`
+- `App.jsx`
 
 ### النشر
 - البناء: ملفات HTML/JS ثابتة

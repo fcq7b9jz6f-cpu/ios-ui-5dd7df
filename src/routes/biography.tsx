@@ -1,145 +1,108 @@
-import { createFileRoute } from '@tanstack/react-router'
-import { motion } from 'framer-motion'
-import { Award, BookOpen, Mic, Star } from 'lucide-react'
+import { createFileRoute } from '@tanstack/react-router';
+import { motion } from 'framer-motion';
+import { Quote, BookOpen, Music2, Camera } from 'lucide-react';
 
 export const Route = createFileRoute('/biography')({
   head: () => ({
-    title: 'السيرة الذاتية | كوكب الشرق أم كلثوم',
+    title: 'السيرة الذاتية | كوكب الشرق أم كلثوم - رحلة الصوت الخالد',
     meta: [
-      {
-        name: 'description',
-        content: 'تعرف على قصة حياة أم كلثوم، من طفولتها في قرية طماي الزهايرة إلى أن أصبحت أيقونة عالمية وسيدة الغناء العربي.',
-      },
-      {
-        property: 'og:title',
-        content: 'السيرة الذاتية | كوكب الشرق أم كلثوم',
-      },
-      {
-        property: 'og:description',
-        content: 'تعرف على قصة حياة أم كلثوم، من طفولتها في قرية طماي الزهايرة إلى أن أصبحت أيقونة عالمية وسيدة الغناء العربي.',
-      },
-      {
-        property: 'og:image',
-        content: 'https://i.pinimg.com/originals/94/a4/9e/94a49e54d8b999cfc1a53c65c69b9b03.jpg',
-      },
+      { name: 'description', content: 'تعرف على قصة حياة الفلاحة المصرية التي أصبحت سيدة الغناء العربي والرمز الثقافي الأبرز في القرن العشرين.' },
     ],
   }),
-  component: Biography,
+  component: BiographyPage,
 });
 
+function BiographyPage() {
+  const timeline = [
+    { year: '1898', event: 'المولد في قرية طماي الزهايرة بمركز السنبلاوين بمحافظة الدقهلية، حيث بدأت أولى خطواتها مع آيات الذكر الحكيم والإنشاد الصوفي.' },
+    { year: '1917', event: 'بدأت الغناء في سن صغيرة جداً، كانت تجوب القرى مرتدية ملابس الأولاد "العقال" لتغني بجوار والدها المنشد إبراهيم البلتاجي.' },
+    { year: '1923', event: 'الانتقال إلى القاهرة والبدء في دخول الأوساط الفنية، بتوجيه من كبار الملحنين مثل الشيخ أبو العلا محمد والموسيقار محمد القصبجي.' },
+    { year: '1944', event: 'بلغت قمة مجدها الفني، ومنحها الملك فاروق وسام الكمال، ومنذ ذلك الوقت لُقبت بصاحبة العصمة "الست".' },
+    { year: '1967', event: 'بعد نكسة يونيو، وهبت حياتها وفنها للمجهود الحربي، وجابت العواصم العربية والأوروبية تجمع التبرعات وترفع الروح المعنوية.' },
+    { year: '1975', event: 'رحيل كوكب الشرق وتشييع جنازة مهيبة في الثالث من فبراير، قدرت أعداد المشيعين فيها بـ 4 ملايين شخص في مشهد لم يتكرر.' },
+  ];
 
-const timelineEvents = [
-    {
-        year: "1898",
-        title: "الميلاد والنشأة",
-        description: "وُلدت فاطمة إبراهيم السيد البلتاجي في قرية طماي الزهايرة، بمحافظة الدقهلية. بدأت موهبتها في الظهور مبكرًا من خلال تلاوة القرآن الكريم في الكُتّاب.",
-        icon: Star
-    },
-    {
-        year: "1923",
-        title: "الانتقال إلى القاهرة",
-        description: "خطوة مفصلية في مسيرتها، حيث انتقلت إلى القاهرة ليبدأ نجمها في السطوع. التقت بكبار الملحنين والشعراء مثل أحمد رامي ومحمد القصبجي.",
-        icon: BookOpen
-    },
-    {
-        year: "1937",
-        title: "بداية حفلات الراديو",
-        description: "أصبحت حفلاتها الشهرية عبر الإذاعة المصرية تقليدًا ينتظره الملايين في العالم العربي، مما رسخ مكانتها كـ ´كوكب الشرق´.",
-        icon: Mic
-    },
-    { 
-        year: "1967",
-        title: "حفل أوليمبيا باريس",
-        description: "قدمت حفلًا تاريخيًا على مسرح الأوليمبيا في باريس، ذهب ريعه لدعم المجهود الحربي في مصر، مما أظهر تأثيرها الفني والوطني.",
-        icon: Award
-    },
-];
-
-
-function Biography() {
   return (
-    <div className="bg-background text-foreground">
-        {/* Header Section */}
-        <section className="py-24 md:py-32 bg-muted/50">
-            <div className="container mx-auto px-4 text-center">
-                <motion.h1 
-                    initial={{ opacity: 0, y: 20 }} 
-                    animate={{ opacity: 1, y: 0 }} 
-                    transition={{ duration: 0.7 }}
-                    className="text-4xl md:text-6xl font-bold text-primary"
-                >
-                    قصة أسطورة
-                </motion.h1>
-                <motion.p 
-                    initial={{ opacity: 0, y: 20 }} 
-                    animate={{ opacity: 1, y: 0 }} 
-                    transition={{ duration: 0.7, delay: 0.2 }}
-                    className="mt-4 max-w-3xl mx-auto text-lg md:text-xl text-muted-foreground"
-                >
-                    من فتاة ريفية موهوبة إلى سيدة الغناء العربي التي حكمت القلوب بصوتها. رحلة أم كلثوم هي قصة الطموح، الفن، والوطن.
-                </motion.p>
-            </div>
-        </section>
+    <div className="min-h-screen bg-background text-foreground" dir="rtl">
+      {/* Hero Intro */}
+      <section className="relative overflow-hidden pt-24 pb-12">
+        <div className="container mx-auto px-4 text-center">
+            <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }}>
+                <h1 className="text-5xl md:text-7xl font-serif font-bold mb-6">رحلة الأسطورة</h1>
+                <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
+                    لم يكن صعود أم كلثوم مجرد مسيرة مغنية ناجحة، بل كان ملحمة كفاح إنسانة امتلكت ذكاءً فطرياً وموهبة إلهية، لتتحول من منشدة في الموالد إلى أيقونة عالمية.
+                </p>
+            </motion.div>
+        </div>
+      </section>
 
-        {/* Timeline Section */}
-        <section className="py-16 md:py-24">
-            <div className="container mx-auto px-4">
-                <h2 className="text-center text-4xl font-bold mb-12">محطات في حياتها</h2>
-                <div className="relative max-w-2xl mx-auto">
-                    <div className="absolute left-1/2 top-0 h-full w-0.5 bg-border -translate-x-1/2"></div>
-                    {timelineEvents.map((event, index) => (
-                        <motion.div 
-                            key={index}
-                            initial={{ opacity: 0, y: 50 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
-                            transition={{ duration: 0.5, delay: index * 0.2 }}
-                            className={`mb-12 flex items-center w-full ${index % 2 === 0 ? 'flex-row-reverse' : ''}`}>
-                            <div className="hidden md:block w-5/12"></div>
-                            <div className={`z-10 flex items-center justify-center w-10 h-10 rounded-full bg-primary text-primary-foreground shadow-lg`}>
-                                 <event.icon className="h-5 w-5" />
-                            </div>
-                           <div className={` p-6 rounded-lg shadow-lg w-full md:w-5/12 glassmorphic`}>
-                                <p className="text-xl font-bold text-primary">{event.year}</p>
-                                <h3 className="font-semibold text-lg mb-2 text-foreground">{event.title}</h3>
-                                <p className="text-muted-foreground leading-relaxed">{event.description}</p>
-                            </div>
-                        </motion.div>
-                    ))}
+      {/* Narrative Section 1 */}
+      <section className="py-20 bg-muted/20">
+        <div className="container mx-auto px-4">
+            <div className="flex flex-col md:flex-row gap-16 items-center">
+                <div className="flex-1 space-y-6">
+                    <div className="flex items-center gap-2 text-primary uppercase tracking-widest text-sm font-bold">
+                        <BookOpen size={16} />
+                        الجذور والنشأة
+                    </div>
+                    <h2 className="text-3xl md:text-5xl font-serif font-bold">بين السنابل والترتيل</h2>
+                    <p className="text-lg leading-loose text-muted-foreground">
+                        في قلب الريف المصري، ولدت فاطمة البلتاجي. كان والدها مؤذناً، ومنه تشربت قواعد التجويد ومخارج الحروف الصحيحة. هذه النشأة الدينية هي التي منحت صوتها تلك القوة والجزالة والقدرة الفائقة على أداء القصائد الفصحى بتطريب لا يضاهى.
+                    </p>
+                    <p className="text-lg leading-loose text-muted-foreground">
+                        كانت طفولتها شاقة، تجوب القرى سيراً على الأقدام لتغني في الموالد والأفراح، ولكن هذه المشقة هي التي صقلت فنانة قادرة على الصمود أمام تحديات القاهرة الصاخبة لاحقاً.
+                    </p>
+                </div>
+                <div className="flex-1 relative">
+                    <img src="https://images.pexels.com/photos/7715781/pexels-photo-7715781.jpeg?auto=compress&cs=tinysrgb&h=600" className="rounded-3xl shadow-2xl grayscale" alt="History" />
+                    <div className="absolute -bottom-6 -right-6 bg-primary text-white p-6 rounded-2xl hidden md:block">
+                        <Quote size={40} className="mb-2 opacity-50" />
+                        <p className="text-lg italic">"تعلمت من الفلاحين الصبر ومن القرآن الصدق"</p>
+                    </div>
                 </div>
             </div>
-        </section>
+        </div>
+      </section>
 
-         {/* Cultural Impact Section */}
-        <section className="py-16 md:py-24 bg-muted/50">
-            <div className="container mx-auto px-4">
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-                    <motion.div
-                         initial={{ opacity: 0, x: -50 }}
-                         whileInView={{ opacity: 1, x: 0 }}
-                         viewport={{ once: true }}
-                         transition={{ duration: 0.7 }}
-                    >
-                        <img src="https://www.annahar.com/ContentFiles/120921Image1-1125x750_d.jpg" alt="أم كلثوم أيقونة ثقافية" className="rounded-lg shadow-2xl w-full"/>
-                    </motion.div>
-                    <motion.div
-                        initial={{ opacity: 0, x: 50 }}
-                         whileInView={{ opacity: 1, x: 0 }}
-                         viewport={{ once: true }}
-                         transition={{ duration: 0.7, delay: 0.2 }}
-                    >
-                        <h2 className="text-4xl font-bold text-primary">ظاهرة ثقافية</h2>
-                        <p className="mt-4 text-lg text-muted-foreground">
-                            لم تكن أم كلثوم مجرد مطربة، بل كانت ظاهرة ثقافية واجتماعية. صوتها شكّل وجدان أجيال، وأغانيها أصبحت جزءًا من التراث العربي. كان لها تأثير كبير على اللغة والشعر والموسيقى، وألهمت فنانين ومفكرين حول العالم. كان يوم الخميس الأول من كل شهر بمثابة عيد قومي في العالم العربي، حيث يتجمع الناس في المقاهي والمنازل للاستماع إلى حفلها مباشرة على الراديو.
-                        </p>
-                         <p className="mt-4 text-lg text-muted-foreground">
-                            وصفها الزعيم الفرنسي شارل ديغول بأنها "صوت مصر"، بينما قال عنها بوب ديلان إنها "مغنية عظيمة". هذا التأثير العالمي يثبت أن فنها تجاوز حدود اللغة والثقافة.
-                        </p>
-                    </motion.div>
-                </div>
+      {/* Timeline Section */}
+      <section className="py-24 container mx-auto px-4">
+        <div className="max-w-4xl mx-auto">
+            <h2 className="text-4xl font-serif font-bold mb-16 text-center">محطات لا تُنسى</h2>
+            <div className="relative border-r-2 border-primary/20 pr-8 space-y-12">
+            {timeline.map((item, idx) => (
+                <motion.div 
+                    key={idx}
+                    initial={{ opacity: 0, x: 20 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true }}
+                    className="relative"
+                >
+                    <div className="absolute -right-[41px] top-0 w-5 h-5 rounded-full bg-primary border-4 border-background" />
+                    <div className="bg-muted/40 p-8 rounded-3xl border border-border/50 hover:bg-muted/60 transition-colors">
+                        <span className="text-3xl font-bold font-serif text-primary block mb-4">{item.year}</span>
+                        <p className="text-xl leading-relaxed text-muted-foreground">{item.event}</p>
+                    </div>
+                </motion.div>
+            ))}
             </div>
-        </section>
+        </div>
+      </section>
 
+      {/* Final Summary/Impact */}
+      <section className="py-24 bg-primary text-primary-foreground text-center">
+        <div className="container mx-auto px-4 max-w-4xl">
+            <Music2 size={64} className="mx-auto mb-8 opacity-70" />
+            <h2 className="text-4xl font-serif font-bold mb-8">إرثها الفني والسياسي</h2>
+            <p className="text-xl leading-loose opacity-90 mb-12">
+                لم تكن أم كلثوم مجرد مطربة، بل كانت قوة "دبلوماسية ناعمة" لمصر. كانت تجمع حول صوتها الملوك والرؤساء والبسطاء والعمال. وحين رحلت، لم تنتهِ ذكراها، بل بقيت حية في كل شارع عربي، يصدح صوتها كل مساء، مذكراً بـ زمن كان فيه الفن يسمو بالروح ويحمي الهوية.
+            </p>
+            <div className="flex justify-center gap-12 text-sm font-bold uppercase tracking-widest opacity-70">
+                <div className="flex items-center gap-2"><Camera size={16} /> 100+ فيلم وأغنية</div>
+                <div className="flex items-center gap-2"><BookOpen size={16} /> 1000+ دراسة نقدية</div>
+            </div>
+        </div>
+      </section>
     </div>
-  )
+  );
 }
+
