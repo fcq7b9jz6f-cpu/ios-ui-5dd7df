@@ -163,7 +163,10 @@
     "@tanstack/router-devtools/": "https://esm.sh/@tanstack/router-devtools@latest/",
     "@tanstack/react-start/server-entry": "https://esm.sh/@tanstack/react-start@1.167.50/server-entry?deps=react@19.2.0,react-dom@19.2.0",
     "@lovable.dev/vite-tanstack-config": "https://esm.sh/@lovable.dev/vite-tanstack-config@1.5.1?deps=react@19.2.0,react-dom@19.2.0",
-    "@lovable.dev/vite-tanstack-config/": "https://esm.sh/@lovable.dev/vite-tanstack-config@1.5.1/"
+    "@lovable.dev/vite-tanstack-config/": "https://esm.sh/@lovable.dev/vite-tanstack-config@1.5.1/",
+    "tailwindcss/base": "data:text/javascript;base64,Y29uc3QgdCA9IGZ1bmN0aW9uKCl7IHJldHVybiBudWxsOyB9Owpjb25zdCBzID0gbmV3IFByb3h5KHQsIHsKICBnZXQoXywgayl7CiAgICBpZiAoayA9PT0gJ19fZXNNb2R1bGUnKSByZXR1cm4gdHJ1ZTsKICAgIGlmIChrID09PSAnZGVmYXVsdCcpIHJldHVybiBzOwogICAgaWYgKHR5cGVvZiBrID09PSAnc3ltYm9sJykgcmV0dXJuIHVuZGVmaW5lZDsKICAgIHJldHVybiBzOwogIH0sCiAgYXBwbHkoKXsgcmV0dXJuIHM7IH0sIGNvbnN0cnVjdCgpeyByZXR1cm4ge307IH0KfSk7CmV4cG9ydCBkZWZhdWx0IHM7",
+    "tailwindcss/components": "data:text/javascript;base64,Y29uc3QgdCA9IGZ1bmN0aW9uKCl7IHJldHVybiBudWxsOyB9Owpjb25zdCBzID0gbmV3IFByb3h5KHQsIHsKICBnZXQoXywgayl7CiAgICBpZiAoayA9PT0gJ19fZXNNb2R1bGUnKSByZXR1cm4gdHJ1ZTsKICAgIGlmIChrID09PSAnZGVmYXVsdCcpIHJldHVybiBzOwogICAgaWYgKHR5cGVvZiBrID09PSAnc3ltYm9sJykgcmV0dXJuIHVuZGVmaW5lZDsKICAgIHJldHVybiBzOwogIH0sCiAgYXBwbHkoKXsgcmV0dXJuIHM7IH0sIGNvbnN0cnVjdCgpeyByZXR1cm4ge307IH0KfSk7CmV4cG9ydCBkZWZhdWx0IHM7",
+    "tailwindcss/utilities": "data:text/javascript;base64,Y29uc3QgdCA9IGZ1bmN0aW9uKCl7IHJldHVybiBudWxsOyB9Owpjb25zdCBzID0gbmV3IFByb3h5KHQsIHsKICBnZXQoXywgayl7CiAgICBpZiAoayA9PT0gJ19fZXNNb2R1bGUnKSByZXR1cm4gdHJ1ZTsKICAgIGlmIChrID09PSAnZGVmYXVsdCcpIHJldHVybiBzOwogICAgaWYgKHR5cGVvZiBrID09PSAnc3ltYm9sJykgcmV0dXJuIHVuZGVmaW5lZDsKICAgIHJldHVybiBzOwogIH0sCiAgYXBwbHkoKXsgcmV0dXJuIHM7IH0sIGNvbnN0cnVjdCgpeyByZXR1cm4ge307IH0KfSk7CmV4cG9ydCBkZWZhdWx0IHM7"
   }
 }
 </script>
@@ -517,6 +520,8 @@
   const ENTRY = "/main.tsx";
   const moduleCache = Object.create(null);
 
+  const __FILES_LC = Object.create(null);
+  for (const __k of Object.keys(FILES)) __FILES_LC[__k.toLowerCase()] = __k;
   function tryResolve(path) {
     if (FILES[path] !== undefined) return path;
     for (const ext of ['.tsx', '.ts', '.jsx', '.js', '.css']) {
@@ -525,7 +530,55 @@
     for (const ext of ['.tsx', '.ts', '.jsx', '.js']) {
       if (FILES[path + '/index' + ext] !== undefined) return path + '/index' + ext;
     }
+    // Case-insensitive fallback (catches ./Index.css vs /index.css)
+    const lc = path.toLowerCase();
+    if (__FILES_LC[lc]) return __FILES_LC[lc];
+    for (const ext of ['.tsx', '.ts', '.jsx', '.js', '.css']) {
+      if (__FILES_LC[lc + ext]) return __FILES_LC[lc + ext];
+    }
+    for (const ext of ['.tsx', '.ts', '.jsx', '.js']) {
+      if (__FILES_LC[lc + '/index' + ext]) return __FILES_LC[lc + '/index' + ext];
+    }
     return null;
+  }
+
+  // Synthesize a stub blob URL for a missing relative import. Always cached
+  // by spec so repeated misses share one URL. Returns blob URL string.
+  function makeStubModule(spec) {
+    const lower = String(spec).toLowerCase();
+    let body;
+    if (/\.(css|scss|sass|less)$/.test(lower)) {
+      body = makeCssModule('', spec);
+    } else if (/\.(svg|png|jpe?g|gif|webp|avif|ico|bmp|mp3|mp4|webm|ogg|wav|json|woff2?|ttf|otf)$/.test(lower)) {
+      body = "export default '';\nexport const src = '';\n";
+    } else {
+      body = [
+        "const __webly_stub_target = function(){ return null; };",
+        "const __webly_stub = new Proxy(__webly_stub_target, {",
+        "  get: function(t, k){",
+        "    if (k === '__esModule') return true;",
+        "    if (k === 'default') return __webly_stub;",
+        "    if (k === Symbol.toPrimitive) return function(){ return ''; };",
+        "    if (k === Symbol.iterator) return function*(){};",
+        "    if (typeof k === 'symbol') return undefined;",
+        "    return __webly_stub;",
+        "  },",
+        "  apply: function(){ return __webly_stub; },",
+        "  construct: function(){ return {}; }",
+        "});",
+        "export default __webly_stub;",
+      ].join('\n');
+    }
+    const blob = new Blob([body], { type: 'text/javascript' });
+    return URL.createObjectURL(blob);
+  }
+  const stubCache = Object.create(null);
+  function stubFor(spec) {
+    if (!stubCache[spec]) {
+      try { console.warn('[Webly] stubbed missing import:', spec); } catch(_){}
+      stubCache[spec] = makeStubModule(spec);
+    }
+    return stubCache[spec];
   }
 
   function resolvePath(from, spec) {
@@ -546,6 +599,7 @@
     }
     return tryResolve('/' + segs.join('/'));
   }
+
 
   const NO_DEFAULT_EXTERNALS = new Set([
     'react-dom/client', 'react-router-dom', 'lucide-react', 'framer-motion',
@@ -844,24 +898,48 @@
     if (path.endsWith('.css')) {
       code = makeCssModule(src, path);
     } else {
-      code = transformJs(src, path);
+      try {
+        code = transformJs(src, path);
+      } catch (transformErr) {
+        try { console.error('[Webly] transform failed for', path, transformErr); } catch(_){}
+        code = "console.error('[Webly] module failed to compile:', " + JSON.stringify(path) + ");\n"
+             + "export default function(){ return null; }\n";
+        const blob0 = new Blob([code], { type: 'text/javascript' });
+        const url0 = URL.createObjectURL(blob0);
+        moduleCache[path] = url0;
+        return url0;
+      }
 
       // Find every relative dep and pre-load it (also note named bindings consumers want)
       const deps = [];
+      const unresolved = [];
       let m;
       const re = new RegExp(IMPORT_RE.source, 'g');
       while ((m = re.exec(code)) !== null) {
         const prefix = m[1];
         const spec = m[3];
+        // Only relative/absolute/@ alias specs need local resolution.
+        const isLocalSpec = spec.startsWith('.') || spec.startsWith('/') || spec.indexOf('@/') === 0;
+        if (!isLocalSpec) continue;
         const resolved = resolvePath(path, spec);
         if (resolved) {
           deps.push({ spec, resolved });
           noteRequired(resolved, extractNamedBindings(prefix));
+        } else {
+          unresolved.push(spec);
         }
       }
       const depUrls = {};
       for (const d of deps) {
-        depUrls[d.spec] = await loadModule(d.resolved);
+        try {
+          depUrls[d.spec] = await loadModule(d.resolved);
+        } catch (loadErr) {
+          try { console.error('[Webly] failed to load', d.resolved, loadErr); } catch(_){}
+          depUrls[d.spec] = stubFor(d.spec);
+        }
+      }
+      for (const spec of unresolved) {
+        depUrls[spec] = stubFor(spec);
       }
       const re2 = new RegExp(IMPORT_RE.source, 'g');
       code = code.replace(re2, function(_full, prefix, q, spec, q2){
@@ -876,10 +954,6 @@
       if (!hasDefault) {
         code += "\n;export default {};\n";
       }
-
-      // Named local imports are converted to namespace imports above, so we no
-      // longer mutate a module's export table here. Mutating exports caused hard
-      // browser syntax errors like "Duplicate export of 'seedProducts'".
     }
 
     const blob = new Blob([code], { type: 'text/javascript' });
@@ -914,12 +988,12 @@
     } catch (err) {
       console.error('[Webly]', err);
       const msg = (err && err.stack) ? err.stack : String(err);
-      document.getElementById('root').innerHTML =
-        '<div style="padding:24px;font-family:ui-monospace,monospace;direction:ltr;text-align:left;min-height:100vh;background:#0f172a">' +
-        '<h2 style="color:#f87171;margin:0 0 12px">Webly Runtime Error</h2>' +
-        '<pre style="white-space:pre-wrap;color:#fecaca;background:#1e293b;padding:16px;border-radius:8px;border:1px solid #b91c1c;font-size:13px">' +
-        msg.replace(/[&<>]/g, function(c){ return ({ '&':'&amp;','<':'&lt;','>':'&gt;' })[c]; }) +
-        '</pre></div>';
+      const safe = msg.replace(/[&<>]/g, function(c){ return ({ '&':'&amp;','<':'&lt;','>':'&gt;' })[c]; });
+      const toast = document.createElement('div');
+      toast.setAttribute('dir', 'ltr');
+      toast.style.cssText = 'position:fixed;bottom:12px;left:12px;right:12px;max-height:40vh;overflow:auto;z-index:2147483647;background:#1e293b;color:#fecaca;border:1px solid #b91c1c;border-radius:8px;padding:12px 16px;font:12px ui-monospace,monospace;box-shadow:0 10px 30px rgba(0,0,0,.4)';
+      toast.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><strong style="color:#f87171">Webly Runtime Error</strong><button style="background:transparent;border:0;color:#fecaca;cursor:pointer;font-size:16px" onclick="this.parentNode.parentNode.remove()">×</button></div><pre style="white-space:pre-wrap;margin:0">' + safe + '</pre>';
+      document.body.appendChild(toast);
     }
   })();
 </script>
